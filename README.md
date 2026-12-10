@@ -264,7 +264,7 @@ Os erros seguem o formato padrão do FastAPI, com a chave `detail`:
 
 ## 9. Roadmap
 
-- [ ] `PATCH /tarefas/{id_tarefa}`: marcar a tarefa como concluída (altera apenas o campo `concluida`)
+- [x] `PATCH /tarefas/{id_tarefa}`: marcar a tarefa como concluída (altera apenas o campo `concluida`)
 - [ ] Responder `201 Created` no `POST /tarefas`
 - [ ] Documentar o `404` na rota de busca (hoje aparece como "Undocumented" no `/docs`)
 - [ ] Cadastro e login de usuários
