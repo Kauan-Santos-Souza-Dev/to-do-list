@@ -55,7 +55,6 @@ def atualizar_tarefa(id_tarefa: int, dados: AtualizarTarefa):
     else:
         raise HTTPException(status_code=404, detail="Tarefa Não Encontrada")
         
-
 # Página inicial
 @app.get("/") 
 def pagina_inicial():
@@ -76,4 +75,12 @@ def ver_tarefa(id_tarefa : int):
     else: 
         raise HTTPException(status_code=404, detail="Tarefa Não Encontrada")
 
+# Rota para excluir uma tarefa
+@app.delete("/tarefas/{id_tarefa}", status_code=204) 
+def excluir_tarefa(id_tarefa: int):
+    if id_tarefa in tarefas:
+        # Excluir a tarefa
+        del tarefas[id_tarefa]
+    else:
+        raise HTTPException(status_code=404, detail="Tarefa Não Encontrada")
 
