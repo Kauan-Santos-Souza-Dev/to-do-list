@@ -2,7 +2,7 @@
 
 from datetime import date, datetime
 
-from fastapi import FastAPI, HTTPException# Trazer o FastAPI
+from fastapi import FastAPI, HTTPException # Trazer o FastAPI
 from pydantic import BaseModel, Field
 
 tarefas = {}
@@ -25,6 +25,12 @@ class Tarefa(CriarTarefa):
 # Criar uma classe para atualizar Tarefa 
 class AtualizarTarefa(BaseModel):
     concluida: bool
+
+# Criar uma classe para editar uma tarefa
+class EditarTarefa(BaseModel):
+    nome: str | None = Field(default = None, max_length=50) 
+    descricao: str | None = Field(default = None, max_length=500) 
+    prazo: date | None = None
 
 app = FastAPI() # Criar um app
 
@@ -84,3 +90,16 @@ def excluir_tarefa(id_tarefa: int):
     else:
         raise HTTPException(status_code=404, detail="Tarefa Não Encontrada")
 
+# Rota para alterar os campos enviados pelo usuário de uma tarefa
+@app.patch("/tarefas/{id_tarefa}/concluida")
+def atualizar_tarefa(id_tarefa: int, dados: EditarTarefa):
+    # Pega os dados enviados pelo usuário e transforma em um dicionário
+    dados_enviados = dados.model_dump(exclude_unset=True)
+    # Se a tarefa existir
+    if id_tarefa in tarefas:
+        # Atualiza os campos da tarefa com os valores enviados pelo usuário
+        for campo, valor in dados_enviados.items():
+            setattr(tarefas[id_tarefa], campo, valor)
+        return tarefas[id_tarefa]
+    else:
+        raise HTTPException(status_code=404, detail="Tarefa Não Encontrada")
