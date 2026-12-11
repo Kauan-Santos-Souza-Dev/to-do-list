@@ -35,7 +35,7 @@ class EditarTarefa(BaseModel):
 app = FastAPI() # Criar um app
 
 # Rota para enviar uma tarefa completa
-@app.post("/tarefas") # Método + endereço
+@app.post("/tarefas", status_code=201) # Método + endereço
 def criar_tarefas(tarefa: CriarTarefa):
     global contador
     contador += 1
@@ -51,8 +51,8 @@ def criar_tarefas(tarefa: CriarTarefa):
     return tarefa_completa
 
 # Rota para atualizar o campo concluida de uma tarefa
-@app.patch("/tarefas/{id_tarefa}")
-def atualizar_tarefa(id_tarefa: int, dados: AtualizarTarefa):
+@app.patch("/tarefas/{id_tarefa}/concluida")
+def tarefa_concluida(id_tarefa: int, dados: AtualizarTarefa):
     # Se a tarefa existir
     if id_tarefa in tarefas:
         # Atualiza o campo concluida da tarefa com o valor enviado pelo usuário
@@ -91,7 +91,7 @@ def excluir_tarefa(id_tarefa: int):
         raise HTTPException(status_code=404, detail="Tarefa Não Encontrada")
 
 # Rota para alterar os campos enviados pelo usuário de uma tarefa
-@app.patch("/tarefas/{id_tarefa}/concluida")
+@app.patch("/tarefas/{id_tarefa}")
 def atualizar_tarefa(id_tarefa: int, dados: EditarTarefa):
     # Pega os dados enviados pelo usuário e transforma em um dicionário
     dados_enviados = dados.model_dump(exclude_unset=True)
